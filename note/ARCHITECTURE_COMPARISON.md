@@ -8,18 +8,18 @@
 
 ```mermaid
 flowchart TD
-    subgraph Traditional [傳統三層式架構 (OracleDemo 模組)]
-        C1[Controller] --> S1[Service 商業邏輯層]
-        S1 -->|操作貧血模型| E1[Models/Entities (純資料袋)]
-        S1 --> R1[Repository 倉儲介面]
+    subgraph Traditional ["傳統三層式架構 (OracleDemo 模組)"]
+        C1["Controller"] --> S1["Service 商業邏輯層"]
+        S1 -->|操作貧血模型| E1["Models/Entities (純資料袋)"]
+        S1 --> R1["Repository 倉儲介面"]
         R1 --> DB1[(Oracle 資料庫)]
     end
 
-    subgraph DDD [領域驅動架構 (Wallet 模組)]
-        C2[Controller] --> S2[Application Service 流程協調]
-        S2 -->|觸發業務行為| E2[Domain Entity 富領域模型]
-        S2 -->|依賴反轉| R2[Domain Repository 介面]
-        R2 -.->|實作| R2_Imp[Repositories/Implements]
+    subgraph DDD ["領域驅動架構 (Wallet 模組)"]
+        C2["Controller"] --> S2["Application Service 流程協調"]
+        S2 -->|觸發業務行為| E2["Domain Entity 富領域模型"]
+        S2 -->|依賴反轉| R2["Domain Repository 介面"]
+        R2 -.->|實作| R2_Imp["Repositories/Implements"]
         R2_Imp --> DB2[(Oracle 資料庫)]
     end
 ```
